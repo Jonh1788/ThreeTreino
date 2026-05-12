@@ -25,6 +25,7 @@ export default function Experience() {
     const ref = useRef()
     const sunRef = useRef()
     const boxRef = useRef()
+    const orbitRef = useRef()
 
     const velocityY = useRef(0)
     const velocity = useRef(new Vector3())
@@ -64,6 +65,7 @@ export default function Experience() {
         boxRef.current.position.x += velocity.current.x * delta
         boxRef.current.position.z += velocity.current.z * delta
 
+        orbitRef.current.rotation.y += delta * 2
 
         const t = clock.getElapsedTime() * speed
 
@@ -112,10 +114,32 @@ export default function Experience() {
                 castShadow
             />
 
-            <mesh ref={boxRef} position={[0, 4, 0]} receiveShadow castShadow>
-                <capsuleGeometry args={[0.1, 0.2]} />
-                <meshStandardMaterial color="#0ecab1" />
-            </mesh>
+            <group ref={boxRef} position={[0, 4, 0]}>
+                <mesh receiveShadow castShadow>
+                    <capsuleGeometry args={[0.1, 0.2]} />
+                    <meshStandardMaterial color="#0ecab1" />
+                </mesh>
+
+
+                <mesh position={[0, 0.08, -0.09]} receiveShadow castShadow>
+                    <boxGeometry args={[0.16, 0.06, 0.06]} />
+                    <meshStandardMaterial color="#111111" />
+                </mesh>
+
+
+                   <group ref={orbitRef}>
+                    <mesh position={[0.35, 0.1, 0]} receiveShadow castShadow>
+                        <boxGeometry args={[0.08, 0.08, 0.08]} />
+                        <meshStandardMaterial color="orange" />
+                    </mesh>
+
+                    <mesh position={[-0.35, 0.1, 0]} receiveShadow castShadow>
+                        <boxGeometry args={[0.08, 0.08, 0.08]} />
+                        <meshStandardMaterial color="hotpink" />
+                    </mesh>
+
+                </group>
+            </group>
         </>
     )
 }
